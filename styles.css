@@ -85,6 +85,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .year-block li a { font-family: var(--serif); font-size: 1.15rem; transition: color 160ms ease; }
 .year-block li a:hover { color: var(--accent); }
 .entry-description { margin: 6px 0 0; color: var(--muted); font-size: 0.84rem; line-height: 1.55; }
+.year-block li a.project-preview { display: block; max-width: 380px; margin-top: 16px; }
+.project-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.project-preview:hover img { border-color: var(--accent); }
 
 /* Iron condor article graphics */
 .post .article-toc { margin: 0 0 44px; padding: 0 0 26px; border-bottom: 1px solid var(--line); }
