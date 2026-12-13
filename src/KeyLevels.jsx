@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import PriceChart from './PriceChart';
+import chart from './latest-chart.json';
 import './levels.css';
 
 const entries = Object.entries(import.meta.glob('./levels/*.json', { eager: true, import: 'default' }))
@@ -26,7 +28,7 @@ export function LevelsCard() {
   </Link>;
 }
 
-function Plans({ plan }) {
+function Plans({ plan, charts }) {
   return <>
     <small>{plan.session} · {plan.asOf}</small>
     <div className="levels-grid">
@@ -34,6 +36,7 @@ function Plans({ plan }) {
         const { price, bull, bear, wait, zones } = plan[symbol];
         return <article key={symbol}>
           <h2>{symbol}<span>${price.toFixed(2)}</span></h2>
+          {charts && <PriceChart symbol={symbol} bars={charts[symbol]} price={price} zones={zones} />}
           {zones.length ? <>
             <p><b>Bull</b> {bull}</p>
             <p><b>Bear</b> {bear}</p>
@@ -54,7 +57,7 @@ export function KeyLevels() {
   return <main className="levels">
     <h1>Key Levels</h1>
     <p>Updated weekdays at 7:00 a.m. ET</p>
-    <small>{formatDay(latest.date, 'long')} · </small><Plans plan={latest.plan} />
+    <small>{formatDay(latest.date, 'long')} · </small><Plans plan={latest.plan} charts={chart} />
     <p className="levels-note">Confirmation requires a 5-minute close beyond the zone and a retest that holds.</p>
     <h2>Previous days</h2>
     {!previous.length && <p>Earlier plans will appear here after the next update.</p>}

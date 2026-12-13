@@ -29,3 +29,22 @@ for (const file of files) {
     }
   }
 }
+
+// Only the latest entry gets chart data. Exchange closures can leave gaps.
+const chart = JSON.parse(readFileSync(new URL('../latest-chart.json', folder), 'utf8'));
+assert.equal(chart.date + '.json', files.sort().at(-1), 'Chart must match the newest plan');
+const eastern = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York' });
+for (const symbol of ['SPY', 'QQQ']) {
+  const bars = chart[symbol];
+  assert(Array.isArray(bars) && bars.length === 48, symbol + ' needs 48 hourly bars');
+  let previous = 0;
+  for (const bar of bars) {
+    assert(Array.isArray(bar) && bar.length === 5, symbol);
+    const [time, open, high, low, close] = bar;
+    assert(Number.isSafeInteger(time) && time - previous >= 3600, symbol + ' timestamps out of order');
+    assert([open, high, low, close].every(price) && low <= Math.min(open, close)
+      && high >= Math.max(open, close), symbol + ' invalid candle');
+    previous = time;
+  }
+  assert.equal(eastern.format(previous * 1000), chart.date, symbol + ' stale chart');
+}
