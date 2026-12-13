@@ -16,7 +16,7 @@ export function LevelsCard() {
   return <Link className="levels-card" to="/key-levels">
     <small>Latest update · {formatDay(latest.date)}</small>
     <strong>Key Levels</strong>
-    <span>My weekday game plans for SPY and QQQ.</span>
+    <span>Weekday game plans for SPY and QQQ</span>
     <svg aria-hidden="true" viewBox="0 0 160 110" stroke="currentColor">
       {[67, 60, 72, 80, 66, 47, 53, 42, 30, 45, 38, 21].map((y, i) =>
         <g key={i} transform={`translate(${6 + i * 13},${y})`}>
