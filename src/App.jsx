@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { KeyLevels, LevelsCard } from "./KeyLevels";
+import { Link, useLocation } from 'react-router-dom';
 import hyperflowPreview from '../assets/hyperflow-preview.png';
 import gexPreview from '../assets/naive-gex-preview.png';
 
@@ -19,6 +20,12 @@ function SocialLinks() {
 }
 
 export default function App() {
+  const levels = useLocation().pathname === '/key-levels';
+  useEffect(() => {
+    document.title = levels ? 'Key Levels · Nur Nibir' : 'Nur Nibir Notes';
+    window.scrollTo(0, 0);
+  }, [levels]);
+
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('theme') === 'dark');
 
   useEffect(() => {
@@ -32,8 +39,10 @@ export default function App() {
   }, []);
 
   return <div className="page home-page">
-    <header className="topbar"><Link className="brand" to="/"><span className="logo">NN</span><span className="name">Nur Nibir</span></Link><div className="header-actions"><SocialLinks /><button className="theme-toggle" type="button" onClick={() => setDarkMode((value) => !value)} aria-label="Toggle dark theme">{darkMode ? '☼' : '☾'}</button></div></header>
-    <main id="home" className="content"><section className="year-block"><div className="list-heading"><h2>Notes on software, AI, and markets.</h2></div><ol>{posts.map((post) => <li key={post.href}><span>({post.date})</span> <div><a href={post.href} target={post.href.startsWith('http') ? '_blank' : undefined} rel={post.href.startsWith('http') ? 'noreferrer' : undefined}>{post.title}</a>{post.description ? <p className="entry-description">{post.description}</p> : null}{post.preview && <a className="project-preview" href={post.href} target="_blank" rel="noreferrer" aria-label={`Open ${post.title} (screenshot preview)`}><img src={post.preview} alt={post.title === 'naive-gex' ? 'Screenshot of the naive-gex delta and gamma heatmaps' : `Screenshot of the ${post.title} interface`} loading="lazy" /></a>}</div></li>)}</ol></section></main>
+    <header className="topbar"><Link className="brand" to="/"><span className="logo">NN</span><span className="name">Nur Nibir</span></Link><div className="header-actions">{levels && <Link className="levels-home" to="/">Home</Link>}<SocialLinks /><button className="theme-toggle" type="button" onClick={() => setDarkMode((value) => !value)} aria-label="Toggle dark theme">{darkMode ? '☼' : '☾'}</button></div></header>
+    {levels ? <KeyLevels /> : <>
+    <main id="home" className="content"><section className="year-block"><div className="list-heading"><h2>Notes on software, AI, and markets.</h2></div><LevelsCard /><ol>{posts.map((post) => <li key={post.href}><span>({post.date})</span> <div><a href={post.href} target={post.href.startsWith('http') ? '_blank' : undefined} rel={post.href.startsWith('http') ? 'noreferrer' : undefined}>{post.title}</a>{post.description ? <p className="entry-description">{post.description}</p> : null}{post.preview && <a className="project-preview" href={post.href} target="_blank" rel="noreferrer" aria-label={`Open ${post.title} (screenshot preview)`}><img src={post.preview} alt={post.title === 'naive-gex' ? 'Screenshot of the naive-gex delta and gamma heatmaps' : `Screenshot of the ${post.title} interface`} loading="lazy" /></a>}</div></li>)}</ol></section></main>
     <section id="about" className="about"><div className="about-card"><h2>About Me</h2><p className="date">January 20, 2026</p><p>Hey, I’m Nur. I grew up in Queens and studied computer science at Stony Brook University. I work with product teams on the systems behind customer-facing software. This site is where I collect experiments, market observations, and unfinished ideas.</p><p>I’ve built distributed systems at AWS, Amazon Alexa, Coinbase, and American Express. My work has covered platform migrations, performance, resiliency, and multi-region launches.</p></div></section>
+    </>}
   </div>;
 }

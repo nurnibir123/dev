@@ -1,0 +1,69 @@
+.levels-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: block;
+  padding: 19px 18px;
+  margin-bottom: 19px;
+  border-radius: 9px;
+  background: #edf8ef;
+  font-size: 13px;
+}
+.levels-card:hover { background: #e4f4e7; }
+.levels-card svg {
+  position: absolute;
+  top: 9px;
+  right: -2%;
+  z-index: -1;
+  width: 35%;
+  color: #45a66c;
+  opacity: .69;
+}
+[data-theme="dark"] .levels-card { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+[data-theme="dark"] .levels-card:hover { background: color-mix(in srgb, var(--accent) 15%, var(--surface)); }
+[data-theme="dark"] .levels-card svg { color: var(--accent); opacity: .44; }
+.levels-card strong, .levels h1, .levels h2 {
+  display: block;
+  margin: 7px 0;
+  font: normal 34px/1.08 var(--serif);
+  letter-spacing: -.05em;
+}
+.levels-card span, .levels h1 + p { color: color-mix(in srgb, var(--ink) 72%, transparent); }
+.levels-card b {
+  display: table;
+  margin-top: 15px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.levels-home { color: var(--accent); text-decoration: underline; }
+.levels { grid-column: 1 / -1; margin-top: 32px; }
+.levels h1 + p { margin: 6px 0 20px; }
+.levels small, .levels-card small, .levels-note {
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--accent);
+}
+.levels-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin: 18px 0; }
+.levels-grid article { border-top: 2px solid var(--accent); font-size: 14px; }
+.levels-grid b { margin-right: 6px; }
+.levels h2, .levels summary { display: flex; justify-content: space-between; align-items: center; }
+.levels h2 { font-size: 26px; margin: 18px 0 22px; }
+.levels summary { border-top: 1px solid var(--line); padding: 14px 0; cursor: pointer; list-style: none; }
+.levels summary::-webkit-details-marker { display: none; }
+.levels summary::after { content: '+'; color: var(--accent); }
+.levels details[open] > summary::after { content: '−'; }
+@media (max-width: 640px) {
+  .levels-grid { grid-template-columns: 1fr; gap: 24px; }
+  .levels-home { font-size: 13px; }
+  .header-actions:has(.levels-home) { gap: 10px; }
+}
+@media (max-width: 390px) {
+  .levels-card svg { width: 28%; top: 39px; }
+  .levels-card small { letter-spacing: .05em; }
+  .levels-home + .social { display: none; }
+}
