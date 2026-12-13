@@ -38,7 +38,6 @@
   border-radius: 8px;
   font-weight: 600;
 }
-.levels-home { color: var(--accent); text-decoration: underline; }
 .levels { grid-column: 1 / -1; margin-top: 32px; }
 .levels h1 + p { margin: 6px 0 20px; }
 .levels small, .levels-card small, .levels-note {
@@ -59,13 +58,10 @@
 .levels details[open] > summary::after { content: '−'; }
 @media (max-width: 640px) {
   .levels-grid { grid-template-columns: 1fr; gap: 24px; }
-  .levels-home { font-size: 13px; }
-  .header-actions:has(.levels-home) { gap: 10px; }
 }
 @media (max-width: 390px) {
   .levels-card svg { width: 28%; top: 39px; }
   .levels-card small { letter-spacing: .05em; }
-  .levels-home + .social { display: none; }
 }
 
 .price-chart {
