@@ -106,3 +106,9 @@
   border-radius: 2px;
 }
 .chart-source { margin-top: 6px; }
+
+.levels .plan-note { font-size: 12px; color: var(--muted); }
+.levels-grid article { min-width: 0; }
+@media (min-width: 960px) {
+  .levels-grid.stock-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+}

@@ -66,5 +66,90 @@
         "S2 | Overnight reversal"
       ]
     ]
-  }
+  },
+  "NVDA": {
+    "price": 127.82,
+    "bull": "Hold above 129.40 on a retest. Watch 134.39–134.70.",
+    "bear": "Lose 126.36 and fail to reclaim it. Watch 122.77–123.89.",
+    "wait": "Between 126.92 and 128.83.",
+    "zones": [
+      [
+        134.39,
+        134.7,
+        "R2 | Repeated swing highs"
+      ],
+      [
+        128.83,
+        129.4,
+        "R1 | Friday and overnight highs"
+      ],
+      [
+        126.36,
+        126.92,
+        "S1 | Overnight lows and prior daily support"
+      ],
+      [
+        122.77,
+        123.89,
+        "S2 | Reversal near the weekly low"
+      ]
+    ]
+  },
+  "AAPL": {
+    "price": 339.37,
+    "bull": "Reclaim 342.82 and hold. Watch 348.00–348.45.",
+    "bear": "Lose 338.15 and fail to reclaim it. Watch 335.82–336.43.",
+    "wait": "Between 338.72 and 342.26.",
+    "zones": [
+      [
+        348,
+        348.45,
+        "R2 | Broken daily support"
+      ],
+      [
+        342.26,
+        342.82,
+        "R1 | Repeated rejection highs"
+      ],
+      [
+        338.15,
+        338.72,
+        "S1 | Friday and premarket lows"
+      ],
+      [
+        335.82,
+        336.43,
+        "S2 | October swing lows"
+      ]
+    ]
+  },
+  "GOOGL": {
+    "price": 270.28,
+    "bull": "Hold a retest above 272.29. Watch 278.21–278.36.",
+    "bear": "Lose 268.23 and fail to reclaim it. Watch 262.07–262.73.",
+    "wait": "Between 269.05 and 271.62.",
+    "zones": [
+      [
+        278.21,
+        278.36,
+        "R2 | Broken hourly and daily support"
+      ],
+      [
+        271.62,
+        272.29,
+        "R1 | Overnight rejection highs"
+      ],
+      [
+        268.23,
+        269.05,
+        "S1 | Friday and premarket support"
+      ],
+      [
+        262.07,
+        262.73,
+        "S2 | Weekly reversal lows"
+      ]
+    ]
+  },
+  "note": "NVDA, AAPL and GOOGL added later using only data available by 7:00 a.m. ET."
 }
