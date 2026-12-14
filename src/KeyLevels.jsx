@@ -1,4 +1,5 @@
-import { funds, stocks } from './level-symbols.mjs';
+import { useState } from 'react';
+import { funds, stocks, symbols } from './level-symbols.mjs';
 import { Link } from 'react-router-dom';
 import PriceChart from './PriceChart';
 import chart from './latest-chart.json';
@@ -29,22 +30,22 @@ export function LevelsCard() {
   </Link>;
 }
 
-function Plans({ plan, charts }) {
+function Plans({ plan, active, mode }) {
   return <>
-    <small>{plan.session} · {plan.asOf}</small>
+    {!active && <small>{plan.session} · {plan.asOf}</small>}
     {plan.note && <p className="plan-note">{plan.note}</p>}
     {[funds, stocks].map(group => {
-      const available = group.filter(symbol => plan[symbol]);
+      const available = group.filter(symbol => plan[symbol] && (!active || active === symbol));
       if (!available.length) return null;
-      return <div key={group[0]} className={group === stocks ? 'levels-grid stock-grid' : 'levels-grid'}>
+      return <div key={group[0]} className={active ? 'levels-grid current-plan' : group === stocks ? 'levels-grid stock-grid' : 'levels-grid'}>
         {available.map(symbol => {
           const { price, bull, bear, wait, zones } = plan[symbol];
           return <article key={symbol}>
             <h2>{symbol}<span>${price.toFixed(2)}</span></h2>
-            {charts && <PriceChart symbol={symbol} bars={charts[symbol]} price={price} zones={zones} />}
+            {active && <PriceChart symbol={symbol} bars={chart[symbol]} plan={plan[symbol]} mode={mode} />}
             {zones.length ? <>
-              <p><b>Bull</b> {bull}</p>
-              <p><b>Bear</b> {bear}</p>
+              <p><b className="bull-label">↗ Bull</b> {bull}</p>
+              <p><b className="bear-label">↘ Bear</b> {bear}</p>
               <p><b>Wait</b> {wait}</p>
               <details>
                 <summary>{zones.length} {zones.length === 1 ? 'zone' : 'zones'}</summary>
@@ -59,11 +60,25 @@ function Plans({ plan, charts }) {
   </>;
 }
 
+function Choices({ label, options, value, onChange }) {
+  return <div className="level-choices" role="group" aria-label={label}>
+    {options.map(option => <button key={option} type="button" aria-pressed={value === option}
+      onClick={() => onChange(option)}>{option}</button>)}
+  </div>;
+}
+
 export function KeyLevels() {
+  const [symbol, setSymbol] = useState('SPY');
+  const [mode, setMode] = useState('Both');
   return <main className="levels">
-    <h1>Key Levels</h1>
+    <div className="level-heading">
+      <h1>Key Levels</h1>
+      <Choices label="Chart paths" options={['Both', 'Bull', 'Bear']} value={mode} onChange={setMode} />
+    </div>
     <p>Updated weekdays at 7:00 a.m. ET</p>
-    <small>{formatDay(latest.date, 'long')} · </small><Plans plan={latest.plan} charts={chart} />
+    <small>{formatDay(latest.date, 'long')} · {latest.plan.session} · {latest.plan.asOf}</small>
+    <Choices label="Ticker" options={symbols} value={symbol} onChange={setSymbol} />
+    <Plans plan={latest.plan} active={symbol} mode={mode} />
     <p className="levels-note">Confirmation requires a 5-minute close beyond the zone and a retest that holds.</p>
     <h2>Previous days</h2>
     {!previous.length && <p>Earlier plans will appear here after the next update.</p>}

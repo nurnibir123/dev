@@ -20,6 +20,22 @@ for (const file of files) {
     const { zones, bull, bear, wait } = plan;
     assert(Array.isArray(zones) && zones.length <= 5, context);
     if (zones.length) assert([bull, bear, wait].every(nonempty), context);
+    if (date >= '2026-12-14') {
+      for (const side of ['bull', 'bear']) {
+        const path = plan.paths?.[side];
+        assert(path === null || (Array.isArray(path) && path.length === 2 && path.every(price)),
+          context + ' needs ' + side + ' [trigger, target] or null');
+        if (!path) continue;
+        const [trigger, target] = path;
+        const up = side === 'bull';
+        assert(up ? plan.price <= trigger && trigger < target : plan.price >= trigger && trigger > target,
+          context + ' invalid ' + side + ' direction');
+        assert(zones.some(z => z[up ? 1 : 0] === trigger) && zones.some(z => z[up ? 0 : 1] === target),
+          context + ' path must use the breakout edge and the facing target edge');
+        const numbers = (plan[side].match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+        assert(numbers.includes(trigger) && numbers.includes(target), context + ' path disagrees with plan');
+      }
+    }
     let ceiling = Infinity;
     for (const zone of zones) {
       assert(Array.isArray(zone) && zone.length === 3, context);
