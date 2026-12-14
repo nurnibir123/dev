@@ -58,10 +58,8 @@ export default function PriceChart({ symbol, bars, plan, mode }) {
           <rect x="-.65" y={y(h)} width="1.3" height={y(l) - y(h)} />
           <rect x="-2.6" y={y(Math.max(o, c))} width="5.2" height={Math.max(1.3, Math.abs(y(o) - y(c)))} />
         </g>)}
-      <path d="M394 17V275" stroke="currentColor" strokeDasharray="3 4" />
       <text x="479" y="15" textAnchor="middle" letterSpacing="1.6">{sides.length ? 'SCENARIOS' : 'NO TARGET'}</text>
       <g transform={`translate(0,${y(price)})`}>
-        <path d="M5 0H560" stroke="var(--ink)" strokeDasharray="3 4" opacity=".5" />
         <rect x="564" y="-12" width="74" height="24" rx="5" fill="var(--ink)" />
         <text className="chart-price" x="601" y="5" textAnchor="middle">{price.toFixed(2)}</text>
       </g>
