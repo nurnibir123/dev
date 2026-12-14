@@ -1,0 +1,70 @@
+{
+  "session": "Premarket",
+  "asOf": "7:00 a.m. ET",
+  "SPY": {
+    "price": 707.47,
+    "bull": "Reclaim 712.00 and hold the retest. Watch 718.92–720.92.",
+    "bear": "Break below 704.97 and fail to reclaim it. Watch 701.79–703.09.",
+    "wait": "Between 706.08 and 709.30. Confirm breaks with a 5-minute close and retest.",
+    "zones": [
+      [
+        718.92,
+        720.92,
+        "R2 | Broken support"
+      ],
+      [
+        709.3,
+        712,
+        "R1 | Overnight rejection"
+      ],
+      [
+        704.97,
+        706.08,
+        "S1 | Hourly rebound lows"
+      ],
+      [
+        701.79,
+        703.09,
+        "S2 | Friday reversal"
+      ],
+      [
+        695.49,
+        698.73,
+        "S3 | November and overnight lows"
+      ]
+    ]
+  },
+  "QQQ": {
+    "price": 641.01,
+    "bull": "Reclaim 642.30 and hold the retest. Watch 643.63–646.23.",
+    "bear": "Break below 640.38 and fail to reclaim it. Watch 631.66–632.40.",
+    "wait": "Inside 640.38–642.30. Confirm breaks with a 5-minute close and retest.",
+    "zones": [
+      [
+        657.42,
+        658.23,
+        "R2 | Repeated supply"
+      ],
+      [
+        643.63,
+        646.23,
+        "R1 | Overnight rejection"
+      ],
+      [
+        640.38,
+        642.3,
+        "Pivot | Reclaimed support"
+      ],
+      [
+        631.66,
+        632.4,
+        "S1 | Thursday and Friday lows"
+      ],
+      [
+        623.89,
+        626.54,
+        "S2 | Overnight reversal"
+      ]
+    ]
+  }
+}
