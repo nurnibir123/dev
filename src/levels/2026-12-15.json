@@ -1,0 +1,196 @@
+{
+  "session": "Premarket",
+  "asOf": "7:00 a.m. ET",
+  "SPY": {
+    "price": 700.91,
+    "bull": "Reclaim 703.15 and hold the retest. Watch 704.97.",
+    "bear": "Break below 696.39 and fail to reclaim it. Watch 689.08.",
+    "wait": "Wait between 698.44 and 701.79. Require a 5-minute close and retest.",
+    "zones": [
+      [
+        709.3,
+        712,
+        "R3 | Repeated rejection"
+      ],
+      [
+        704.97,
+        706.08,
+        "R2 | Broken floor and overnight high"
+      ],
+      [
+        701.79,
+        703.15,
+        "R1 | Friday low and overnight pivot"
+      ],
+      [
+        696.39,
+        698.44,
+        "S1 | Multi-session reversal lows"
+      ],
+      [
+        686.76,
+        689.08,
+        "S2 | November weekly reversal"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        703.15,
+        704.97
+      ],
+      "bear": [
+        696.39,
+        689.08
+      ]
+    }
+  },
+  "QQQ": {
+    "price": 635.34,
+    "bull": "Reclaim 640.54 and hold the retest. Watch 645.25.",
+    "bear": "Break below 630.49 and fail to reclaim it. Watch 625.97.",
+    "wait": "Wait between 632.18 and 638.46. Require a 5-minute close and retest.",
+    "zones": [
+      [
+        645.25,
+        646.23,
+        "R2 | Repeated rejection highs"
+      ],
+      [
+        638.46,
+        640.54,
+        "R1 | Broken floor and rebound highs"
+      ],
+      [
+        630.49,
+        632.18,
+        "S1 | Prior lows and overnight reversal"
+      ],
+      [
+        623.89,
+        625.97,
+        "S2 | November and December lows"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        640.54,
+        645.25
+      ],
+      "bear": [
+        630.49,
+        625.97
+      ]
+    }
+  },
+  "NVDA": {
+    "price": 123.43,
+    "bull": "Reclaim 123.89 and hold the retest. Watch 124.40.",
+    "bear": "Below 122.77 on a failed reclaim, stand aside. No clear lower support.",
+    "wait": "Wait inside 122.77–123.89. Require a 5-minute close and retest.",
+    "zones": [
+      [
+        128.83,
+        129.67,
+        "R3 | Repeated highs"
+      ],
+      [
+        126.36,
+        126.92,
+        "R2 | Broken support"
+      ],
+      [
+        124.4,
+        124.86,
+        "R1 | Overnight rebound highs"
+      ],
+      [
+        122.77,
+        123.89,
+        "Pivot | Weekly low and overnight base"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        123.89,
+        124.4
+      ],
+      "bear": null
+    }
+  },
+  "AAPL": {
+    "price": 331.71,
+    "bull": "Reclaim 334.50 and hold the retest. Watch 338.15.",
+    "bear": "Break below 331.28 and fail to reclaim it. Watch 329.46.",
+    "wait": "Wait between 331.46 and 333.98. Require a 5-minute close and retest.",
+    "zones": [
+      [
+        338.15,
+        338.72,
+        "R2 | Broken weekly low"
+      ],
+      [
+        333.98,
+        334.5,
+        "R1 | Repeated rebound highs"
+      ],
+      [
+        331.28,
+        331.46,
+        "S1 | Monday and premarket lows"
+      ],
+      [
+        328.66,
+        329.46,
+        "S2 | September and November lows"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        334.5,
+        338.15
+      ],
+      "bear": [
+        331.28,
+        329.46
+      ]
+    }
+  },
+  "GOOGL": {
+    "price": 268.09,
+    "bull": "Reclaim 269.30 and hold the retest. Watch 271.62.",
+    "bear": "Break below 266.06 and fail to reclaim it. Watch 262.73.",
+    "wait": "Wait between 266.78 and 268.38. Require a 5-minute close and retest.",
+    "zones": [
+      [
+        271.62,
+        272.29,
+        "R2 | Prior rejection and failed hold"
+      ],
+      [
+        268.38,
+        269.3,
+        "R1 | Broken floor and premarket high"
+      ],
+      [
+        266.06,
+        266.78,
+        "S1 | Monday reversal lows"
+      ],
+      [
+        262.07,
+        262.73,
+        "S2 | Weekly reversal lows"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        269.3,
+        271.62
+      ],
+      "bear": [
+        266.06,
+        262.73
+      ]
+    }
+  }
+}
