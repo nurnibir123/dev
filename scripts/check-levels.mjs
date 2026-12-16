@@ -17,6 +17,11 @@ for (const file of files) {
     const context = file + ' ' + symbol;
     const plan = entry[symbol];
     assert(plan && price(plan.price), context);
+    if (date >= '2026-12-16') {
+      assert(['bullish', 'bearish', 'neutral'].includes(plan.bias), context + ' invalid bias');
+      assert(nonempty(plan.reason) && plan.reason.length <= 48 && !/[<>\r\n]/.test(plan.reason),
+        context + ' needs a plain structure reason up to 48 characters');
+    }
     const { zones, bull, bear, wait } = plan;
     assert(Array.isArray(zones) && zones.length <= 5, context);
     if (zones.length) assert([bull, bear, wait].every(nonempty), context);

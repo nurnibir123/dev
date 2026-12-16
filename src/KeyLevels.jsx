@@ -39,14 +39,25 @@ function Plans({ plan, active, mode }) {
       if (!available.length) return null;
       return <div key={group[0]} className={active ? 'levels-grid current-plan' : group === stocks ? 'levels-grid stock-grid' : 'levels-grid'}>
         {available.map(symbol => {
-          const { price, bull, bear, wait, zones } = plan[symbol];
+          const { price, bull, bear, wait, zones, bias, reason } = plan[symbol];
+          const rows = {
+            bull: <p key="bull"><b className="bull-label">↗ Bull</b> {bull}</p>,
+            bear: <p key="bear"><b className="bear-label">↘ Bear</b> {bear}</p>,
+            wait: <p key="wait"><b>Wait</b> {wait}</p>,
+          };
+          const order = bias === 'bearish' ? ['bear', 'bull', 'wait']
+            : bias === 'neutral' ? ['wait', 'bull', 'bear'] : ['bull', 'bear', 'wait'];
           return <article key={symbol}>
-            <h2>{symbol}<span>${price.toFixed(2)}</span></h2>
+            <h2>
+              <span>{symbol}{bias && bias !== 'neutral' &&
+                <span className={`bias-badge ${bias === 'bullish' ? 'bull-label' : 'bear-label'}`}>{bias.toUpperCase()}</span>}
+              </span>
+              <span>${price.toFixed(2)}</span>
+            </h2>
+            {reason && <p className="structure-reason">{reason}</p>}
             {active && <PriceChart symbol={symbol} bars={chart[symbol]} plan={plan[symbol]} mode={mode} />}
             {zones.length ? <>
-              <p><b className="bull-label">↗ Bull</b> {bull}</p>
-              <p><b className="bear-label">↘ Bear</b> {bear}</p>
-              <p><b>Wait</b> {wait}</p>
+              {order.map(side => rows[side])}
               <details>
                 <summary>{zones.length} {zones.length === 1 ? 'zone' : 'zones'}</summary>
                 {zones.map(([low, high, label]) =>
