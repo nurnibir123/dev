@@ -86,7 +86,7 @@ export function KeyLevels() {
       <h1>Key Levels</h1>
       <Choices label="Chart paths" options={['Both', 'Bull', 'Bear']} value={mode} onChange={setMode} />
     </div>
-    <p>Updated weekdays at 7:00 a.m. ET</p>
+    <p>Updated weekdays at 8:00 a.m. ET</p>
     <small>{formatDay(latest.date, 'long')} · {latest.plan.session} · {latest.plan.asOf}</small>
     <Choices label="Ticker" options={symbols} value={symbol} onChange={setSymbol} />
     <Plans plan={latest.plan} active={symbol} mode={mode} />
