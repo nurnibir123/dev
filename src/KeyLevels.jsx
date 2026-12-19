@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { funds, stocks, symbols } from './level-symbols.mjs';
+import { funds, stocks, symbolsForDate } from './level-symbols.mjs';
 import { Link } from 'react-router-dom';
 import PriceChart from './PriceChart';
 import chart from './latest-chart.json';
@@ -9,6 +9,8 @@ const entries = Object.entries(import.meta.glob('./levels/*.json', { eager: true
   .map(([path, plan]) => ({ date: path.split('/').pop().slice(0, 10), plan }))
   .sort((a, b) => b.date.localeCompare(a.date));
 const [latest, ...previous] = entries;
+const symbols = symbolsForDate(latest.date);
+const tickerList = new Intl.ListFormat('en-GB').format(symbols);
 
 function formatDay(date, month = 'short') {
   return new Date(date).toLocaleDateString('en-US', { month, day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -18,7 +20,7 @@ export function LevelsCard() {
   return <Link className="levels-card" to="/key-levels">
     <small>Latest update · {formatDay(latest.date)}</small>
     <strong>Key Levels</strong>
-    <span>Weekday game plans for SPY, QQQ, NVDA, AAPL and GOOGL</span>
+    <span>Weekday game plans for {tickerList}</span>
     <svg aria-hidden="true" viewBox="0 0 160 110" stroke="currentColor">
       {[67, 60, 72, 80, 66, 47, 53, 42, 30, 45, 38, 21].map((y, i) =>
         <g key={i} transform={`translate(${6 + i * 13},${y})`}>
@@ -37,7 +39,7 @@ function Plans({ plan, active, mode }) {
     {[funds, stocks].map(group => {
       const available = group.filter(symbol => plan[symbol] && (!active || active === symbol));
       if (!available.length) return null;
-      return <div key={group[0]} className={active ? 'levels-grid current-plan' : group === stocks ? 'levels-grid stock-grid' : 'levels-grid'}>
+      return <div key={group[0]} className={active ? 'levels-grid current-plan' : group === stocks && available.length === 3 ? 'levels-grid stock-grid' : 'levels-grid'}>
         {available.map(symbol => {
           const { price, bull, bear, wait, zones, bias, reason } = plan[symbol];
           const rows = {

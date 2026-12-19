@@ -1,4 +1,4 @@
-import { funds, symbols } from '../src/level-symbols.mjs';
+import { symbolsForDate } from '../src/level-symbols.mjs';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 
@@ -13,7 +13,7 @@ for (const file of files) {
   assert(/^\d{4}-\d{2}-\d{2}$/.test(date) && new Date(date).toISOString().startsWith(date), file);
   const entry = JSON.parse(readFileSync(new URL(file, folder), 'utf8'));
   assert(nonempty(entry.session) && nonempty(entry.asOf), file);
-  for (const symbol of (date < '2026-12-14' ? funds : symbols)) {
+  for (const symbol of symbolsForDate(date)) {
     const context = file + ' ' + symbol;
     const plan = entry[symbol];
     assert(plan && price(plan.price), context);
@@ -56,7 +56,7 @@ for (const file of files) {
 const chart = JSON.parse(readFileSync(new URL('../latest-chart.json', folder), 'utf8'));
 assert.equal(chart.date + '.json', files.sort().at(-1), 'Chart must match the newest plan');
 const eastern = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/New_York' });
-for (const symbol of symbols) {
+for (const symbol of symbolsForDate(chart.date)) {
   const bars = chart[symbol];
   assert(Array.isArray(bars) && bars.length === 48, symbol + ' needs 48 hourly bars');
   let previous = 0;
