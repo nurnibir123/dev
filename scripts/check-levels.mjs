@@ -28,16 +28,23 @@ for (const file of files) {
     if (date >= '2026-12-14') {
       for (const side of ['bull', 'bear']) {
         const path = plan.paths?.[side];
-        assert(path === null || (Array.isArray(path) && path.length === 2 && path.every(price)),
+        const continuation = symbol === 'ANT' && side === 'bull' && path?.[1] === null;
+        assert(path === null || (Array.isArray(path) && path.length === 2 &&
+          price(path[0]) && (price(path[1]) || continuation)),
           context + ' needs ' + side + ' [trigger, target] or null');
         if (!path) continue;
         const [trigger, target] = path;
+        const numbers = (plan[side].match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+        if (continuation) {
+          assert(trigger === zones[0]?.[1] && numbers.includes(trigger),
+            context + ' continuation needs the top zone edge in the bull plan');
+          continue;
+        }
         const up = side === 'bull';
         assert(up ? plan.price <= trigger && trigger < target : plan.price >= trigger && trigger > target,
           context + ' invalid ' + side + ' direction');
         assert(zones.some(z => z[up ? 1 : 0] === trigger) && zones.some(z => z[up ? 0 : 1] === target),
           context + ' path must use the breakout edge and the facing target edge');
-        const numbers = (plan[side].match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
         assert(numbers.includes(trigger) && numbers.includes(target), context + ' path disagrees with plan');
       }
     }

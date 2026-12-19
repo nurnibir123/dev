@@ -7,7 +7,7 @@ function Scenario({ side, path, caption, start, y }) {
   const [trigger, target] = path;
   const up = side === 'bull';
   const turn = y(trigger);
-  const end = y(target);
+  const end = target === null ? Math.min(start, turn) - 38 : y(target);
   const overshoot = Math.min(15, Math.abs(turn - end) * 0.55);
   const angle = Math.atan2(end - turn, 79) * 180 / Math.PI;
   const labelY = up ? Math.min(start - 26, end) : Math.max(start + 26, end);
@@ -17,7 +17,7 @@ function Scenario({ side, path, caption, start, y }) {
       stroke="currentColor" strokeWidth="2.7" strokeDasharray="6 5" strokeLinecap="round" fill="none" />
     <path transform={`translate(549 ${end}) rotate(${angle})`} d="M4 0L-9 -5L-6 0L-9 5Z" fill="currentColor" />
     <circle cx="470" cy={turn} r="4" fill="var(--surface)" stroke="currentColor" strokeWidth="2" />
-    <text x="572" y={labelY + 5} fontWeight="650">{target.toFixed(2)}</text>
+    {target !== null && <text x="572" y={labelY + 5} fontWeight="650">{target.toFixed(2)}</text>}
   </g>;
 }
 
@@ -26,7 +26,9 @@ export default function PriceChart({ symbol, bars, plan, mode }) {
   const low = Math.min(price, ...bars.map(b => b[3]), ...zones.map(z => z[0]));
   const high = Math.max(price, ...bars.map(b => b[2]), ...zones.map(z => z[1]));
   const range = Math.max(high - low, 0.1);
-  const y = value => 262 - (value - low) * 228 / range;
+  // Leave room for an upward continuation arrow without implying a price target.
+  const height = paths.bull?.[1] === null ? 190 : 228;
+  const y = value => 262 - (value - low) * height / range;
   const start = bars[0][0] * 1000;
   const end = (bars.at(-1)[0] + 3600) * 1000;
   const sides = ['bull', 'bear'].filter(side => paths[side] && (mode === 'Both' || mode.toLowerCase() === side));
