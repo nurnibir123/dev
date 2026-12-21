@@ -1,0 +1,274 @@
+{
+  "session": "Premarket",
+  "asOf": "8:00 a.m. ET",
+  "SPY": {
+    "price": 730.79,
+    "bias": "bullish",
+    "reason": "Higher lows held above the old highs.",
+    "bull": "Clear 741.31 and hold the retest. Watch 749.60.",
+    "bear": "Break below 726.75 and fail to reclaim it. Watch 719.82.",
+    "wait": "Wait between 726.75 and 741.31. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        749.6,
+        750.37,
+        "R2 | Prior swing lows"
+      ],
+      [
+        739.22,
+        741.31,
+        "R1 | Repeated highs and former floor"
+      ],
+      [
+        726.75,
+        728.27,
+        "S1 | Reclaimed range ceiling"
+      ],
+      [
+        718.92,
+        719.82,
+        "S2 | Prior high and swing low"
+      ],
+      [
+        711.41,
+        712,
+        "S3 | Breakout base"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        741.31,
+        749.6
+      ],
+      "bear": [
+        726.75,
+        719.82
+      ]
+    }
+  },
+  "QQQ": {
+    "price": 679.01,
+    "bias": "bullish",
+    "reason": "Buyers defended the breakout above 675.46.",
+    "bull": "Clear 695.85 and hold the retest. Watch 701.17.",
+    "bear": "Break below 673.37 and fail to reclaim it. Watch 660.93.",
+    "wait": "Wait between 673.37 and 695.85. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        701.17,
+        702.96,
+        "R2 | Repeated lows"
+      ],
+      [
+        693.52,
+        695.85,
+        "R1 | Repeated swing highs"
+      ],
+      [
+        673.37,
+        675.46,
+        "S1 | Reclaimed highs"
+      ],
+      [
+        659.71,
+        660.93,
+        "S2 | Breakout base"
+      ],
+      [
+        646.65,
+        650.15,
+        "S3 | Prior reversal and ceiling"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        695.85,
+        701.17
+      ],
+      "bear": [
+        673.37,
+        660.93
+      ]
+    }
+  },
+  "NVDA": {
+    "price": 143.315,
+    "bias": "neutral",
+    "reason": "Higher lows held, but 146.24 drew selling.",
+    "bull": "Clear 149.30 and hold the retest. Watch 156.39.",
+    "bear": "Break below 141.18 and fail to reclaim it. Watch 133.74.",
+    "wait": "Wait between 141.18 and 149.30. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        156.39,
+        156.99,
+        "R2 | Swing high rejection"
+      ],
+      [
+        148.2,
+        149.3,
+        "R1 | Broken floor"
+      ],
+      [
+        141.18,
+        142.12,
+        "S1 | Reclaimed swing low"
+      ],
+      [
+        132.86,
+        133.74,
+        "S2 | Breakout base"
+      ],
+      [
+        122.77,
+        124.51,
+        "S3 | Repeated lows"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        149.3,
+        156.39
+      ],
+      "bear": [
+        141.18,
+        133.74
+      ]
+    }
+  },
+  "AAPL": {
+    "price": 337.86,
+    "bias": "neutral",
+    "reason": "The rebound stalled below 338.80.",
+    "bull": "Clear 339.50 and hold the retest. Watch 344.67.",
+    "bear": "Break below 335.11 and fail to reclaim it. Watch 330.81.",
+    "wait": "Wait between 335.11 and 339.50. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        344.67,
+        345.55,
+        "R2 | Prior highs and lows"
+      ],
+      [
+        338,
+        339.5,
+        "R1 | Prior floor and rebound highs"
+      ],
+      [
+        335.11,
+        335.91,
+        "S1 | Pullback lows"
+      ],
+      [
+        329.77,
+        330.81,
+        "S2 | Breakout shelf"
+      ],
+      [
+        323.2,
+        324.91,
+        "S3 | Swing low reversal"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        339.5,
+        344.67
+      ],
+      "bear": [
+        335.11,
+        330.81
+      ]
+    }
+  },
+  "GOOGL": {
+    "price": 292.45,
+    "bias": "neutral",
+    "reason": "The rally stalled just below 294.40.",
+    "bull": "Clear 296.49 and hold the retest. Watch 299.96.",
+    "bear": "Break below 285.70 and fail to reclaim it. Watch 281.88.",
+    "wait": "Wait between 285.70 and 296.49. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        299.96,
+        301.68,
+        "R2 | Swing high rejection"
+      ],
+      [
+        294.4,
+        296.49,
+        "R1 | Repeated swing highs"
+      ],
+      [
+        285.7,
+        287,
+        "S1 | Reclaimed range ceiling"
+      ],
+      [
+        281.05,
+        281.88,
+        "S2 | Former floor"
+      ],
+      [
+        274.93,
+        275.67,
+        "S3 | Reversal base"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        296.49,
+        299.96
+      ],
+      "bear": [
+        285.7,
+        281.88
+      ]
+    }
+  },
+  "ANT": {
+    "price": 151.6,
+    "bias": "neutral",
+    "reason": "The pullback held 148.94 below the peak.",
+    "bull": "Clear 158.62 and hold the retest. Upside target open.",
+    "bear": "Break below 148.94 and fail to reclaim it. Watch 144.23.",
+    "wait": "Wait between 148.94 and 158.62. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        155.11,
+        158.62,
+        "R1 | Listing high rejection"
+      ],
+      [
+        148.94,
+        150.07,
+        "S1 | Overnight defense"
+      ],
+      [
+        142.75,
+        144.23,
+        "S2 | Breakout base"
+      ],
+      [
+        136.09,
+        137.25,
+        "S3 | Prior breakout retest"
+      ],
+      [
+        129.96,
+        131.83,
+        "S4 | Former ceiling"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        158.62,
+        null
+      ],
+      "bear": [
+        148.94,
+        144.23
+      ]
+    }
+  }
+}
