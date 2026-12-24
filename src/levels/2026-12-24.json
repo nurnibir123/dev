@@ -1,0 +1,274 @@
+{
+  "session": "Premarket",
+  "asOf": "8:00 a.m. ET",
+  "SPY": {
+    "price": 736.39,
+    "bias": "bullish",
+    "reason": "Higher lows held above the 733.44 breakout.",
+    "bull": "Clear 740.25 and hold the retest for 749.33.",
+    "bear": "Break 733.44 and fail to reclaim it for 727.98.",
+    "wait": "Wait between 734.40 and 739.34. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        749.33,
+        750.18,
+        "R2"
+      ],
+      [
+        739.34,
+        740.25,
+        "R1"
+      ],
+      [
+        733.44,
+        734.4,
+        "S1"
+      ],
+      [
+        726.65,
+        727.98,
+        "S2"
+      ],
+      [
+        718.92,
+        719.82,
+        "S3"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        740.25,
+        749.33
+      ],
+      "bear": [
+        733.44,
+        727.98
+      ]
+    }
+  },
+  "QQQ": {
+    "price": 679.0,
+    "bias": "neutral",
+    "reason": "Rally stalled at 680.60 below the prior high.",
+    "bull": "Clear 682.48 and hold the retest for 693.52.",
+    "bear": "Break 673.42 and fail to reclaim it for 665.07.",
+    "wait": "Wait between 675.46 and 680.28. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        693.52,
+        695.85,
+        "R2"
+      ],
+      [
+        680.28,
+        682.48,
+        "R1"
+      ],
+      [
+        673.42,
+        675.46,
+        "S1"
+      ],
+      [
+        663.37,
+        665.07,
+        "S2"
+      ],
+      [
+        656.55,
+        658.23,
+        "S3"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        682.48,
+        693.52
+      ],
+      "bear": [
+        673.42,
+        665.07
+      ]
+    }
+  },
+  "NVDA": {
+    "price": 140.21,
+    "bias": "neutral",
+    "reason": "Bounce stalled twice near 141.34.",
+    "bull": "Clear 141.34 and hold the retest for 145.93.",
+    "bear": "Break 136.91 and fail to reclaim it for 133.60.",
+    "wait": "Wait between 137.62 and 140.72. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        149.88,
+        150.35,
+        "R3"
+      ],
+      [
+        145.93,
+        146.24,
+        "R2"
+      ],
+      [
+        140.72,
+        141.34,
+        "R1"
+      ],
+      [
+        136.91,
+        137.62,
+        "S1"
+      ],
+      [
+        132.6,
+        133.6,
+        "S2"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        141.34,
+        145.93
+      ],
+      "bear": [
+        136.91,
+        133.6
+      ]
+    }
+  },
+  "AAPL": {
+    "price": 343.47,
+    "bias": "bullish",
+    "reason": "Higher lows followed the 340.32 defense.",
+    "bull": "Clear 345.89 and hold the retest for 347.78.",
+    "bear": "Break 340.32 and fail to reclaim it for 338.61.",
+    "wait": "Wait between 341.05 and 345.14. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        347.78,
+        348.63,
+        "R2"
+      ],
+      [
+        345.14,
+        345.89,
+        "R1"
+      ],
+      [
+        340.32,
+        341.05,
+        "S1"
+      ],
+      [
+        338,
+        338.61,
+        "S2"
+      ],
+      [
+        335.5,
+        336.21,
+        "S3"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        345.89,
+        347.78
+      ],
+      "bear": [
+        340.32,
+        338.61
+      ]
+    }
+  },
+  "GOOGL": {
+    "price": 291.1,
+    "bias": "neutral",
+    "reason": "286.64 held. The 291.34 retest is pending.",
+    "bull": "Clear 292.39 and hold the retest for 295.42.",
+    "bear": "Break 286.64 and fail to reclaim it for 283.92.",
+    "wait": "Wait between 287.36 and 291.34. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        295.42,
+        296.69,
+        "R2"
+      ],
+      [
+        291.34,
+        292.39,
+        "R1"
+      ],
+      [
+        286.64,
+        287.36,
+        "S1"
+      ],
+      [
+        282.97,
+        283.92,
+        "S2"
+      ],
+      [
+        275.24,
+        276.04,
+        "S3"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        292.39,
+        295.42
+      ],
+      "bear": [
+        286.64,
+        283.92
+      ]
+    }
+  },
+  "ANT": {
+    "price": 154.57,
+    "bias": "neutral",
+    "reason": "Rally faded back below 155.11.",
+    "bull": "Clear 158.62 and hold the retest. Upside target open.",
+    "bear": "Break 148.94 and fail to reclaim it for 144.23.",
+    "wait": "Wait between 150.33 and 155.11. Confirm with a 5-minute close and retest.",
+    "zones": [
+      [
+        155.11,
+        158.62,
+        "R1"
+      ],
+      [
+        148.94,
+        150.33,
+        "S1"
+      ],
+      [
+        142.23,
+        144.23,
+        "S2"
+      ],
+      [
+        135.14,
+        136.72,
+        "S3"
+      ],
+      [
+        129.96,
+        131.17,
+        "S4"
+      ]
+    ],
+    "paths": {
+      "bull": [
+        158.62,
+        null
+      ],
+      "bear": [
+        148.94,
+        144.23
+      ]
+    }
+  }
+}
