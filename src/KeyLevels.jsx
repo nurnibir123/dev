@@ -45,7 +45,7 @@ function Plans({ plan, active, mode }) {
           const rows = {
             bull: <p key="bull"><b className="bull-label">↗ Bull</b> {bull}</p>,
             bear: <p key="bear"><b className="bear-label">↘ Bear</b> {bear}</p>,
-            wait: <p key="wait"><b>Wait</b> {wait}</p>,
+            wait: wait && <p key="wait"><b>Wait</b> {wait}</p>,
           };
           const order = bias === 'bearish' ? ['bear', 'bull', 'wait']
             : bias === 'neutral' ? ['wait', 'bull', 'bear'] : ['bull', 'bear', 'wait'];
@@ -92,7 +92,9 @@ export function KeyLevels() {
     <small>{formatDay(latest.date, 'long')} · {latest.plan.session} · {latest.plan.asOf}</small>
     <Choices label="Ticker" options={symbols} value={symbol} onChange={setSymbol} />
     <Plans plan={latest.plan} active={symbol} mode={mode} />
-    <p className="levels-note">Confirmation requires a 5-minute close beyond the zone and a retest that holds.</p>
+    <p className="levels-note"> {latest.plan[symbol].setup === 'support' || latest.plan[symbol].setup === 'resistance'
+      ? 'For a bounce or rejection, look for a 5-minute close back outside the zone. For a break, wait for a close through the zone and a retest.'
+      : 'Confirmation requires a 5-minute close beyond the zone and a retest that holds.'}</p>
     <h2>Previous days</h2>
     {!previous.length && <p>Earlier plans will appear here after the next update.</p>}
     {previous.map(({ date, plan }) => <details key={date}>

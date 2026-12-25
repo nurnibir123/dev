@@ -3,20 +3,23 @@ const day = new Intl.DateTimeFormat('en-US', { ...eastern, month: 'short', day: 
 const hour = new Intl.DateTimeFormat('en-US', { ...eastern, hour: 'numeric' });
 const weekday = new Intl.DateTimeFormat('en-US', { ...eastern, weekday: 'short' });
 
-function Scenario({ side, path, caption, start, y }) {
+function Scenario({ side, path, caption, start, y, fork, reaction }) {
   const [trigger, target] = path;
   const up = side === 'bull';
   const turn = y(trigger);
   const end = target === null ? Math.min(start, turn) - 38 : y(target);
   const overshoot = Math.min(15, Math.abs(turn - end) * 0.55);
-  const angle = Math.atan2(end - turn, 79) * 180 / Math.PI;
+  const pivot = fork == null ? 470 : reaction ? 432 : 503;
+  const approach = fork == null ? 'M394 ' + start : 'M432 ' + fork;
+  const breakLeg = reaction ? '' : ' L' + (fork == null ? 441 : 468) + ' ' + (turn + (up ? -overshoot : overshoot));
+  const angle = Math.atan2(end - turn, 549 - pivot) * 180 / Math.PI;
   const labelY = up ? Math.min(start - 26, end) : Math.max(start + 26, end);
   return <g className={up ? 'bull-label' : 'bear-label'}>
     <title>{caption}</title>
-    <path d={`M394 ${start} L441 ${turn + (up ? -overshoot : overshoot)} L470 ${turn} L549 ${end}`}
+    <path d={`${approach}${breakLeg} L${pivot} ${turn} L549 ${end}`}
       stroke="currentColor" strokeWidth="2.7" strokeDasharray="6 5" strokeLinecap="round" fill="none" />
     <path transform={`translate(549 ${end}) rotate(${angle})`} d="M4 0L-9 -5L-6 0L-9 5Z" fill="currentColor" />
-    <circle cx="470" cy={turn} r="4" fill="var(--surface)" stroke="currentColor" strokeWidth="2" />
+    <circle cx={pivot} cy={turn} r="4" fill="var(--surface)" stroke="currentColor" strokeWidth="2" />
     {target !== null && <text x="572" y={labelY + 5} fontWeight="650">{target.toFixed(2)}</text>}
   </g>;
 }
@@ -34,6 +37,8 @@ export default function PriceChart({ symbol, bars, plan, mode }) {
   const sides = ['bull', 'bear'].filter(side => paths[side] && (mode === 'Both' || mode.toLowerCase() === side));
   const description = sides.map(side => plan[side]).join(' ');
 
+  const reaction = plan.setup === 'support' ? 'bull' : plan.setup === 'resistance' ? 'bear' : null;
+  const fork = reaction && paths[reaction] ? y(paths[reaction][0]) : null;
   return <figure className="price-chart">
     <figcaption>
       <span>1H candles · 48 trading hours</span>
@@ -65,11 +70,12 @@ export default function PriceChart({ symbol, bars, plan, mode }) {
         <rect x="564" y="-12" width="74" height="24" rx="5" fill="var(--ink)" />
         <text className="chart-price" x="601" y="5" textAnchor="middle">{price.toFixed(2)}</text>
       </g>
-      {sides.map(side => <Scenario key={side} side={side} path={paths[side]} caption={plan[side]} start={y(price)} y={y} />)}
+      {fork != null && sides.length > 0 && <path d={`M394 ${y(price)} L432 ${fork}`} stroke="currentColor" strokeDasharray="5 5" strokeWidth="2" />}
+      {sides.map(side => <Scenario fork={fork} reaction={side === reaction} key={side} side={side} path={paths[side]} caption={plan[side]} start={y(price)} y={y} />)}
       <circle cx="394" cy={y(price)} r="4" fill="var(--ink)" />
     </svg>
     <div className="chart-source">
-      <span>{sides.length ? '○  Retest　⇢  Possible move' : 'No confirmed path mapped'}</span>
+      <span>{sides.length ? '○  Zone test　⇢  Possible move' : 'No confirmed path mapped'}</span>
       <span>24H session · TradingView</span>
     </div>
   </figure>;

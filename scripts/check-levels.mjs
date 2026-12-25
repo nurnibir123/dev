@@ -24,7 +24,15 @@ for (const file of files) {
     }
     const { zones, bull, bear, wait } = plan;
     assert(Array.isArray(zones) && zones.length <= 5, context);
-    if (zones.length) assert([bull, bear, wait].every(nonempty), context);
+    if (zones.length) assert([bull, bear].every(nonempty) && typeof wait === 'string', context);
+    const single = plan.setup === 'support' || plan.setup === 'resistance';
+    if (plan.setup !== undefined) {
+      assert.equal(plan.setup, { bullish: 'support', bearish: 'resistance', neutral: 'breakout' }[plan.bias], context);
+      if (single && plan.paths?.bull && plan.paths?.bear) {
+        assert(zones.some(([lo, hi]) => lo === plan.paths.bear[0] && hi === plan.paths.bull[0]),
+          context + ' both paths must use the same zone');
+      }
+    }
     if (date >= '2026-12-14') {
       for (const side of ['bull', 'bear']) {
         const path = plan.paths?.[side];
@@ -41,7 +49,13 @@ for (const file of files) {
           continue;
         }
         const up = side === 'bull';
-        assert(up ? plan.price <= trigger && trigger < target : plan.price >= trigger && trigger > target,
+        const index = zones.findIndex(z => z[up ? 1 : 0] === trigger);
+        if (single) {
+          assert(index >= 0 && (plan.setup === 'support' ? zones[index][0] <= plan.price : zones[index][1] >= plan.price),
+            context + ' invalid decision zone');
+          assert.equal(target, zones[index + (up ? -1 : 1)]?.[up ? 0 : 1], context + ' use the adjacent target');
+        }
+        assert(up ? (single || plan.price <= trigger) && trigger < target : (single || plan.price >= trigger) && trigger > target,
           context + ' invalid ' + side + ' direction');
         assert(zones.some(z => z[up ? 1 : 0] === trigger) && zones.some(z => z[up ? 0 : 1] === target),
           context + ' path must use the breakout edge and the facing target edge');
