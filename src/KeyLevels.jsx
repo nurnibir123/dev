@@ -51,8 +51,8 @@ function Plans({ plan, active, mode }) {
             : bias === 'neutral' ? ['wait', 'bull', 'bear'] : ['bull', 'bear', 'wait'];
           return <article key={symbol}>
             <h2>
-              <span>{symbol}{bias && bias !== 'neutral' &&
-                <span className={`bias-badge ${bias === 'bullish' ? 'bull-label' : 'bear-label'}`}>{bias.toUpperCase()}</span>}
+              <span>{symbol}{bias &&
+                <span className={`bias-badge ${bias === 'neutral' ? 'neutral-label' : bias === 'bullish' ? 'bull-label' : 'bear-label'}`}>{bias.toUpperCase()}</span>}
               </span>
               <span>${price.toFixed(2)}</span>
             </h2>

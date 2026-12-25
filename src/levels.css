@@ -118,6 +118,8 @@
 .current-plan .price-chart { padding: 13px 14px; font-size: 12px; }
 .current-plan svg { margin: 5px 0 10px; }
 .current-plan b { display: inline-block; min-width: 60px; }
+.neutral-label { color: #425468; }
+[data-theme="dark"] .neutral-label { color: #b9cada; }
 .bull-label { color: #14744e; }
 .bear-label { color: #ae4028; }
 [data-theme="dark"] .bull-label { color: #65d3a0; }
